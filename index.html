@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Mujeres Dijeron</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8476a;
+    --rose-dark: #c2304f;
+    --rose-light: #f7a8bb;
+    --cream: #fdf6f0;
+    --gold: #d4a84b;
+    --gold-light: #f0d080;
+    --dark: #1a0a10;
+    --text: #2d1520;
+    --panel-bg: #fff0f4;
+    --wrong-red: #c0392b;
+    --correct-green: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ─── HEADER ─── */
+  .game-header {
+    background: linear-gradient(135deg, var(--rose-dark) 0%, var(--rose) 60%, #f07090 100%);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(200,50,80,0.25);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold-light); }
+  .nav-btn {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.32); }
+
+  /* ─── HOME SCREEN ─── */
+  #screen-home {
+    background: radial-gradient(ellipse at 70% 30%, #fcd6e0 0%, var(--cream) 60%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #screen-home::before {
+    content: '💋';
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.05;
+    top: -40px;
+    right: -60px;
+    transform: rotate(15deg);
+  }
+  .home-content { position: relative; z-index: 1; }
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--rose-dark);
+  }
+  .home-title .hundred {
+    display: block;
+    font-size: clamp(5rem, 14vw, 10rem);
+    color: var(--rose);
+    -webkit-text-stroke: 3px var(--rose-dark);
+  }
+  .home-subtitle {
+    font-size: 1.1rem;
+    color: #9a5060;
+    margin: 16px 0 48px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+  .home-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(200,50,80,0.35);
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,50,80,0.4); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--rose-dark);
+    border: 2px solid var(--rose);
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--panel-bg); }
+
+  /* ─── ADMIN SCREEN ─── */
+  #screen-admin {
+    background: var(--cream);
+  }
+  .admin-body {
+    padding: 32px;
+    max-width: 860px;
+    margin: 0 auto;
+    flex: 1;
+  }
+  .admin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose-dark);
+    margin-bottom: 8px;
+  }
+  .admin-subtitle { color: #9a5060; margin-bottom: 32px; font-size: 0.95rem; }
+
+  .question-card {
+    background: #fff;
+    border: 1.5px solid #f0d0da;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(200,80,100,0.07);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .card-num {
+    background: var(--rose);
+    color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .delete-q {
+    background: none;
+    border: none;
+    color: #c0a0a8;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .delete-q:hover { background: #fde0e8; color: var(--rose-dark); }
+
+  .input-label { font-size: 0.8rem; font-weight: 600; color: #9a5060; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .input-field {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #f0d0da;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border 0.2s;
+    margin-bottom: 16px;
+  }
+  .input-field:focus { outline: none; border-color: var(--rose); background: #fff; }
+
+  .answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .answer-row { display: flex; gap: 8px; align-items: center; }
+  .answer-text { flex: 1; }
+  .answer-pts {
+    width: 68px;
+    padding: 10px 10px;
+    border: 1.5px solid #f0d0da;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    text-align: center;
+    background: var(--cream);
+  }
+  .answer-pts:focus { outline: none; border-color: var(--rose); background: #fff; }
+  .pts-label { font-size: 0.75rem; color: #c0a0a8; white-space: nowrap; }
+
+  .add-q-btn {
+    width: 100%;
+    padding: 16px;
+    border: 2px dashed var(--rose-light);
+    border-radius: 16px;
+    background: none;
+    color: var(--rose);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+  }
+  .add-q-btn:hover { background: var(--panel-bg); border-color: var(--rose); }
+
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1.5px solid #f0d0da;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  /* ─── SETUP SCREEN ─── */
+  #screen-setup {
+    background: radial-gradient(ellipse at 30% 70%, #fcd6e0 0%, var(--cream) 60%);
+    align-items: center;
+    justify-content: center;
+  }
+  .setup-box {
+    background: #fff;
+    border: 1.5px solid #f0d0da;
+    border-radius: 24px;
+    padding: 40px 48px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 40px rgba(200,80,100,0.1);
+    text-align: center;
+  }
+  .setup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--rose-dark);
+    margin-bottom: 8px;
+  }
+  .setup-sub { color: #9a5060; margin-bottom: 32px; font-size: 0.9rem; }
+  .team-inputs { display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px; }
+  .team-input-group { text-align: left; }
+  .team-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .team-badge.a { background: var(--rose); color: #fff; }
+  .team-badge.b { background: var(--gold); color: #fff; }
+
+  /* ─── GAME SCREEN ─── */
+  #screen-game {
+    background: linear-gradient(160deg, #1a0a10 0%, #2d0f1e 100%);
+    color: #fff;
+  }
+  .game-header-bar {
+    background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .game-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #fff;
+  }
+  .game-logo span { color: var(--gold-light); }
+
+  /* Scoreboard */
+  .scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 20px 28px;
+    background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .team-score-block { text-align: center; }
+  .team-name-display {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .team-pts-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .team-score-block.active .team-pts-display { color: var(--gold-light); }
+  .team-score-block.active .team-name-display { opacity: 1; color: var(--rose-light); }
+  .score-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; }
+  .round-pts-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .round-pts-label { font-size: 0.7rem; opacity: 0.6; letter-spacing: 1px; text-transform: uppercase; }
+  .round-pts-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  /* Question & Board */
+  .game-main { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  .question-display {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-align: center;
+  }
+  .q-label { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rose-light); margin-bottom: 10px; font-weight: 600; }
+  .q-text { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.3; }
+
+  /* Answers board */
+  .answers-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .answer-tile {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .answer-tile:hover:not(.revealed):not(.hidden-tile) {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.25);
+  }
+  .answer-tile.revealed {
+    background: linear-gradient(135deg, rgba(212,168,75,0.2), rgba(240,208,128,0.1));
+    border-color: var(--gold);
+    cursor: default;
+  }
+  .answer-tile.hidden-tile { cursor: default; }
+  .tile-num {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    color: rgba(255,255,255,0.5);
+  }
+  .answer-tile.revealed .tile-num {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .tile-content { flex: 1; }
+  .tile-answer-text {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .tile-hidden { font-size: 0.85rem; color: rgba(255,255,255,0.3); letter-spacing: 3px; }
+  .tile-pts {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+  .tile-pts-hidden { color: rgba(255,255,255,0.15); font-size: 1.2rem; }
+
+  /* Strikes */
+  .strikes-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .strike-x {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.15);
+    transition: all 0.3s;
+    font-weight: 900;
+  }
+  .strike-x.active {
+    border-color: var(--wrong-red);
+    background: rgba(192,57,43,0.25);
+    color: #ff6b6b;
+    animation: strikeShake 0.4s ease;
+  }
+  @keyframes strikeShake {
+    0%,100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg) scale(1.2); }
+    75% { transform: rotate(12deg) scale(1.2); }
+  }
+
+  /* Controls */
+  .game-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 20px;
+  }
+  .ctrl-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .ctrl-strike { background: rgba(192,57,43,0.25); color: #ff8080; border: 1.5px solid rgba(192,57,43,0.4); }
+  .ctrl-strike:hover { background: rgba(192,57,43,0.4); }
+  .ctrl-award { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark); font-weight: 700; }
+  .ctrl-award:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(212,168,75,0.4); }
+  .ctrl-next { background: linear-gradient(135deg, var(--rose), var(--rose-dark)); color: #fff; }
+  .ctrl-next:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(200,50,80,0.4); }
+  .ctrl-reveal { background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.2); }
+  .ctrl-reveal:hover { background: rgba(255,255,255,0.18); }
+  .ctrl-turn { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: 1.5px solid rgba(255,255,255,0.15); }
+  .ctrl-turn:hover { background: rgba(255,255,255,0.14); }
+
+  .turn-indicator {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    padding: 4px 0 12px;
+  }
+
+  /* ─── WINNER SCREEN ─── */
+  #screen-winner {
+    background: linear-gradient(160deg, #1a0a10 0%, #2d0f1e 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  .confetti-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(212,168,75,0.15) 0%, transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+  .winner-content { position: relative; z-index: 1; padding: 40px; }
+  .winner-emoji { font-size: 5rem; margin-bottom: 16px; display: block; animation: bounce 1s ease infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .winner-label { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-light); margin-bottom: 12px; font-weight: 600; }
+  .winner-team {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .winner-score { font-size: 1.2rem; color: rgba(255,255,255,0.6); margin-bottom: 48px; }
+  .winner-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--rose-dark);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--correct-green); }
+  .toast.gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark); }
+
+  /* ─── MISC ─── */
+  @media (max-width: 600px) {
+    .answers-board { grid-template-columns: 1fr; }
+    .answers-grid { grid-template-columns: 1fr; }
+    .setup-box { padding: 28px 20px; }
+    .admin-body { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="screen active" id="screen-home">
+  <div class="home-content">
+    <h1 class="home-title">
+      <span class="hundred">100</span>
+      Mujeres<br>Dijeron
+    </h1>
+    <p class="home-subtitle">El juego de las respuestas más populares</p>
+    <div class="home-btns">
+      <button class="btn-primary" onclick="goTo('screen-setup')">🎮 Jugar</button>
+      <button class="btn-secondary" onclick="goTo('screen-admin')">⚙️ Administrar preguntas</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN ══════════════ -->
+<div class="screen" id="screen-admin">
+  <div class="game-header">
+    <div class="logo">100 <span>Mujeres</span> Dijeron</div>
+    <button class="nav-btn" onclick="saveAndHome()">← Volver al inicio</button>
+  </div>
+  <div class="admin-body">
+    <h2 class="admin-title">Panel de preguntas</h2>
+    <p class="admin-subtitle">Agrega, edita o elimina preguntas. Cada una puede tener hasta 8 respuestas con su puntaje.</p>
+    <div id="questions-list"></div>
+    <button class="add-q-btn" onclick="addQuestion()">＋ Agregar pregunta</button>
+  </div>
+  <div class="save-bar">
+    <button class="btn-secondary" onclick="goTo('screen-home')">Cancelar</button>
+    <button class="btn-primary" onclick="saveAndHome()">Guardar cambios</button>
+  </div>
+</div>
+
+<!-- ══════════════ SETUP ══════════════ -->
+<div class="screen" id="screen-setup">
+  <div class="game-header">
+    <div class="logo">100 <span>Mujeres</span> Dijeron</div>
+    <button class="nav-btn" onclick="goTo('screen-home')">← Inicio</button>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div class="setup-box">
+      <h2 class="setup-title">¡Listas para jugar!</h2>
+      <p class="setup-sub">Ingresa los nombres de los dos equipos</p>
+      <div class="team-inputs">
+        <div class="team-input-group">
+          <span class="team-badge a">Equipo A</span>
+          <input class="input-field" id="team-a-name" placeholder="Nombre del equipo A" value="Equipo Rosa" style="margin-bottom:0">
+        </div>
+        <div class="team-input-group">
+          <span class="team-badge b">Equipo B</span>
+          <input class="input-field" id="team-b-name" placeholder="Nombre del equipo B" value="Equipo Dorado" style="margin-bottom:0">
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="startGame()">¡Comenzar juego! 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ GAME ══════════════ -->
+<div class="screen" id="screen-game">
+  <div class="game-header-bar">
+    <div class="game-logo">100 <span>Mujeres</span> Dijeron</div>
+    <button class="nav-btn" onclick="goTo('screen-home')">✕ Salir</button>
+  </div>
+
+  <!-- Scoreboard -->
+  <div class="scoreboard">
+    <div class="team-score-block" id="score-a">
+      <div class="team-name-display" id="score-a-name">Equipo A</div>
+      <div class="team-pts-display" id="score-a-pts">0</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="round-pts-center">
+      <div class="round-pts-label">En juego</div>
+      <div class="round-pts-val" id="round-pts">0</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="team-score-block" id="score-b">
+      <div class="team-name-display" id="score-b-name">Equipo B</div>
+      <div class="team-pts-display" id="score-b-pts">0</div>
+    </div>
+  </div>
+
+  <div class="game-main">
+    <!-- Question -->
+    <div class="question-display">
+      <div class="q-label">100 Mujeres Dijeron…</div>
+      <div class="q-text" id="current-question">Cargando pregunta…</div>
+    </div>
+
+    <!-- Answers board -->
+    <div class="answers-board" id="answers-board"></div>
+
+    <!-- Strikes -->
+    <div class="strikes-row">
+      <div class="strike-x" id="strike-1">✕</div>
+      <div class="strike-x" id="strike-2">✕</div>
+      <div class="strike-x" id="strike-3">✕</div>
+    </div>
+
+    <!-- Turn indicator -->
+    <div class="turn-indicator" id="turn-indicator">Turno de: Equipo A</div>
+
+    <!-- Controls -->
+    <div class="game-controls">
+      <button class="ctrl-btn ctrl-reveal" onclick="revealAll()">👁 Revelar todas</button>
+      <button class="ctrl-btn ctrl-strike" onclick="addStrike()">✕ Fallo</button>
+      <button class="ctrl-btn ctrl-turn" onclick="switchTurn()">⇄ Cambiar turno</button>
+      <button class="ctrl-btn ctrl-award" onclick="awardPoints()">★ Otorgar puntos</button>
+      <button class="ctrl-btn ctrl-next" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ WINNER ══════════════ -->
+<div class="screen" id="screen-winner">
+  <div class="confetti-bg"></div>
+  <div class="winner-content">
+    <span class="winner-emoji">🏆</span>
+    <div class="winner-label">¡Ganadoras!</div>
+    <div class="winner-team" id="winner-name">Equipo Rosa</div>
+    <div class="winner-score" id="winner-score-text">120 puntos</div>
+    <div class="winner-btns">
+      <button class="btn-primary" onclick="restartGame()">🔄 Jugar de nuevo</button>
+      <button class="btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4)" onclick="goTo('screen-home')">🏠 Inicio</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────
+//  DATA
+// ─────────────────────────────────────────
+const DEFAULT_QUESTIONS = [
+  {
+    question: "Nombra algo que las mujeres hacen antes de dormir",
+    answers: [
+      { text: "Aplicarse crema", pts: 38 },
+      { text: "Revisar el celular", pts: 27 },
+      { text: "Lavarse los dientes", pts: 16 },
+      { text: "Ver series", pts: 10 },
+      { text: "Leer un libro", pts: 6 },
+      { text: "Orar o meditar", pts: 3 },
+    ]
+  },
+  {
+    question: "¿Cuál es el accesorio que una mujer nunca olvida al salir?",
+    answers: [
+      { text: "El bolso", pts: 45 },
+      { text: "El celular", pts: 28 },
+      { text: "Las llaves", pts: 12 },
+      { text: "Los aretes", pts: 8 },
+      { text: "El perfume", pts: 5 },
+      { text: "Las gafas de sol", pts: 2 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres coleccionan sin darse cuenta",
+    answers: [
+      { text: "Zapatos", pts: 42 },
+      { text: "Bolsas", pts: 28 },
+      { text: "Ropa", pts: 14 },
+      { text: "Cosméticos", pts: 9 },
+      { text: "Velas", pts: 5 },
+      { text: "Plantas", pts: 2 },
+    ]
+  },
+  {
+    question: "¿Qué es lo primero que una mujer nota en un hombre?",
+    answers: [
+      { text: "La sonrisa", pts: 35 },
+      { text: "Los ojos", pts: 25 },
+      { text: "La altura", pts: 18 },
+      { text: "Las manos", pts: 10 },
+      { text: "El olor / perfume", pts: 7 },
+      { text: "La forma de vestir", pts: 5 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres hacen en el baño que tarda más de lo esperado",
+    answers: [
+      { text: "Maquillarse", pts: 40 },
+      { text: "Arreglarse el cabello", pts: 30 },
+      { text: "Depilarse", pts: 12 },
+      { text: "Cantarle a la regadera", pts: 8 },
+      { text: "Revisar el celular", pts: 7 },
+      { text: "Aplicarse la rutina de skincare", pts: 3 },
+    ]
+  },
+  {
+    question: "¿Qué frase dicen las mujeres cuando están enojadas pero no quieren decirlo?",
+    answers: [
+      { text: "\"Estoy bien\"", pts: 45 },
+      { text: "\"Lo que tú digas\"", pts: 22 },
+      { text: "\"No es nada\"", pts: 15 },
+      { text: "\"Olvídalo\"", pts: 10 },
+      { text: "\"Haz lo que quieras\"", pts: 8 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres hacen cuando están tristes",
+    answers: [
+      { text: "Comer algo rico", pts: 35 },
+      { text: "Llorar viendo películas", pts: 25 },
+      { text: "Llamar a una amiga", pts: 18 },
+      { text: "Escuchar música", pts: 12 },
+      { text: "Dormir", pts: 7 },
+      { text: "Ir de compras", pts: 3 },
+    ]
+  },
+  {
+    question: "¿Qué es lo que más tarda una mujer al prepararse para salir?",
+    answers: [
+      { text: "Elegir qué ponerse", pts: 48 },
+      { text: "El maquillaje", pts: 30 },
+      { text: "El cabello", pts: 13 },
+      { text: "Decidir qué bolsa llevar", pts: 6 },
+      { text: "Las fotos antes de salir", pts: 3 },
+    ]
+  },
+  {
+    question: "Nombra algo que nunca falta en el bolso de una mujer",
+    answers: [
+      { text: "El celular", pts: 38 },
+      { text: "Las llaves", pts: 22 },
+      { text: "El labial", pts: 18 },
+      { text: "La cartera", pts: 12 },
+      { text: "Chicles o dulces", pts: 6 },
+      { text: "Un espejo", pts: 4 },
+    ]
+  },
+  {
+    question: "¿Cuál es el plan favorito de una mujer para el fin de semana?",
+    answers: [
+      { text: "Salir con amigas", pts: 35 },
+      { text: "Quedarse en casa descansando", pts: 28 },
+      { text: "Ir de compras", pts: 18 },
+      { text: "Ver series todo el día", pts: 10 },
+      { text: "Spa o autocuidado", pts: 6 },
+      { text: "Salir a comer", pts: 3 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres dicen que van a dejar de hacer… y no dejan",
+    answers: [
+      { text: "La dieta", pts: 40 },
+      { text: "Gastar en ropa", pts: 25 },
+      { text: "Ver el celular en la cama", pts: 15 },
+      { text: "Tomar café", pts: 10 },
+      { text: "Seguir al ex en redes", pts: 7 },
+      { text: "Trasnochar", pts: 3 },
+    ]
+  },
+  {
+    question: "¿Qué es lo que más les gusta recibir de regalo a las mujeres?",
+    answers: [
+      { text: "Flores", pts: 32 },
+      { text: "Joyería", pts: 28 },
+      { text: "Chocolate", pts: 16 },
+      { text: "Ropa o zapatos", pts: 12 },
+      { text: "Viaje sorpresa", pts: 8 },
+      { text: "Perfume", pts: 4 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres hacen cuando ven una araña en casa",
+    answers: [
+      { text: "Gritar", pts: 50 },
+      { text: "Salir corriendo", pts: 22 },
+      { text: "Llamar a alguien que la mate", pts: 15 },
+      { text: "Matarla ellas mismas", pts: 8 },
+      { text: "Sacarla sin matarla", pts: 5 },
+    ]
+  },
+  {
+    question: "¿Cuántos pares de zapatos tiene una mujer promedio en su clóset?",
+    answers: [
+      { text: "Más de 20", pts: 35 },
+      { text: "Entre 10 y 20", pts: 30 },
+      { text: "Entre 5 y 10", pts: 22 },
+      { text: "Menos de 5", pts: 13 },
+    ]
+  },
+  {
+    question: "Nombra algo que las mujeres revisan primero en el perfil de alguien nuevo",
+    answers: [
+      { text: "Las fotos", pts: 42 },
+      { text: "Con quién sale / sus amigos", pts: 22 },
+      { text: "Lo que publica", pts: 16 },
+      { text: "Cuántos seguidores tiene", pts: 10 },
+      { text: "Si tiene novia o pareja", pts: 7 },
+      { text: "Sus historias destacadas", pts: 3 },
+    ]
+  },
+];
+
+function loadQuestions() {
+  try {
+    const saved = localStorage.getItem('mujeres-preguntas');
+    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)); }
+}
+function saveQuestions(qs) {
+  localStorage.setItem('mujeres-preguntas', JSON.stringify(qs));
+}
+
+let questions = loadQuestions();
+
+// ─────────────────────────────────────────
+//  GAME STATE
+// ─────────────────────────────────────────
+let state = {
+  teamA: 'Equipo Rosa',
+  teamB: 'Equipo Dorado',
+  scoreA: 0,
+  scoreB: 0,
+  currentQ: 0,
+  strikes: 0,
+  revealed: [],
+  roundPts: 0,
+  activeTurn: 'A' // 'A' or 'B'
+};
+
+// ─────────────────────────────────────────
+//  NAVIGATION
+// ─────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-admin') renderAdmin();
+}
+
+// ─────────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────────
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─────────────────────────────────────────
+//  ADMIN
+// ─────────────────────────────────────────
+function renderAdmin() {
+  questions = loadQuestions();
+  const list = document.getElementById('questions-list');
+  list.innerHTML = '';
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    // Build answers HTML
+    let answersHTML = '';
+    for (let ai = 0; ai < 8; ai++) {
+      const a = q.answers[ai] || { text: '', pts: '' };
+      answersHTML += `
+        <div class="answer-row">
+          <div style="display:flex;flex-direction:column;flex:1;gap:4px">
+            <div class="input-label" style="margin-bottom:3px">Respuesta ${ai+1}</div>
+            <input class="input-field answer-text" style="margin-bottom:0" placeholder="Escribe la respuesta..." 
+              value="${escHtml(a.text)}" data-qi="${qi}" data-ai="${ai}" data-field="text" oninput="updateAnswer(this)">
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="input-label" style="margin-bottom:3px">Pts</div>
+            <input class="answer-pts" placeholder="0" type="number" min="0" max="100"
+              value="${a.pts !== '' ? a.pts : ''}" data-qi="${qi}" data-ai="${ai}" data-field="pts" oninput="updateAnswer(this)">
+          </div>
+        </div>`;
+    }
+    card.innerHTML = `
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="card-num">${qi+1}</div>
+          <span style="font-weight:600;color:var(--rose-dark)">Pregunta ${qi+1}</span>
+        </div>
+        <button class="delete-q" onclick="deleteQuestion(${qi})" title="Eliminar">🗑</button>
+      </div>
+      <div class="input-label">Pregunta</div>
+      <input class="input-field" placeholder="¿Cuál es la pregunta?" value="${escHtml(q.question)}"
+        data-qi="${qi}" data-field="question" oninput="updateQuestion(this)">
+      <div class="input-label">Respuestas (hasta 8)</div>
+      <div class="answers-grid">${answersHTML}</div>`;
+    list.appendChild(card);
+  });
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateQuestion(el) {
+  questions[el.dataset.qi].question = el.value;
+}
+function updateAnswer(el) {
+  const qi = +el.dataset.qi, ai = +el.dataset.ai, field = el.dataset.field;
+  if (!questions[qi].answers[ai]) questions[qi].answers[ai] = { text:'', pts:0 };
+  questions[qi].answers[ai][field] = field === 'pts' ? (+el.value || 0) : el.value;
+}
+function addQuestion() {
+  questions.push({ question:'', answers: Array(8).fill(null).map(()=>({text:'',pts:0})) });
+  renderAdmin();
+  setTimeout(() => {
+    const cards = document.querySelectorAll('.question-card');
+    cards[cards.length-1].scrollIntoView({ behavior:'smooth' });
+  }, 100);
+}
+function deleteQuestion(qi) {
+  if (questions.length <= 1) { showToast('Debe haber al menos una pregunta'); return; }
+  questions.splice(qi, 1);
+  renderAdmin();
+}
+function saveAndHome() {
+  // Clean empty answers
+  questions = questions.map(q => ({
+    ...q,
+    answers: q.answers.filter(a => a && a.text.trim() !== '')
+  })).filter(q => q.question.trim() !== '');
+  saveQuestions(questions);
+  showToast('¡Guardado! ✨', 'success');
+  setTimeout(() => goTo('screen-home'), 600);
+}
+
+// ─────────────────────────────────────────
+//  GAME START
+// ─────────────────────────────────────────
+function startGame() {
+  questions = loadQuestions();
+  if (!questions.length) { showToast('Agrega preguntas primero'); return; }
+  state.teamA = document.getElementById('team-a-name').value || 'Equipo A';
+  state.teamB = document.getElementById('team-b-name').value || 'Equipo B';
+  state.scoreA = 0;
+  state.scoreB = 0;
+  state.currentQ = 0;
+  state.activeTurn = 'A';
+  goTo('screen-game');
+  loadCurrentQuestion();
+  updateScoreboard();
+}
+
+function loadCurrentQuestion() {
+  const q = questions[state.currentQ];
+  if (!q) { endGame(); return; }
+  state.strikes = 0;
+  state.revealed = new Array(q.answers.length).fill(false);
+  state.roundPts = 0;
+  document.getElementById('current-question').textContent = q.question;
+  document.getElementById('round-pts').textContent = '0';
+  renderStrikes();
+  renderBoard();
+  updateTurnIndicator();
+}
+
+// ─────────────────────────────────────────
+//  BOARD
+// ─────────────────────────────────────────
+function renderBoard() {
+  const q = questions[state.currentQ];
+  const board = document.getElementById('answers-board');
+  board.innerHTML = '';
+  q.answers.forEach((a, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'answer-tile' + (state.revealed[i] ? ' revealed' : '');
+    tile.onclick = () => revealAnswer(i);
+    if (state.revealed[i]) {
+      tile.innerHTML = `
+        <div class="tile-num">${i+1}</div>
+        <div class="tile-content">
+          <div class="tile-answer-text">${escHtml(a.text)}</div>
+        </div>
+        <div class="tile-pts">${a.pts}</div>`;
+    } else {
+      tile.innerHTML = `
+        <div class="tile-num" style="color:rgba(255,255,255,0.3)">${i+1}</div>
+        <div class="tile-content">
+          <div class="tile-hidden">• • • • •</div>
+        </div>
+        <div class="tile-pts-hidden tile-pts">?</div>`;
+    }
+    board.appendChild(tile);
+  });
+}
+
+function revealAnswer(i) {
+  if (state.revealed[i]) return;
+  state.revealed[i] = true;
+  const pts = questions[state.currentQ].answers[i].pts;
+  state.roundPts += pts;
+  document.getElementById('round-pts').textContent = state.roundPts;
+  renderBoard();
+  showToast(`+${pts} puntos`, 'gold');
+}
+
+function revealAll() {
+  state.revealed = state.revealed.map(() => true);
+  state.roundPts = questions[state.currentQ].answers.reduce((s,a) => s + a.pts, 0);
+  document.getElementById('round-pts').textContent = state.roundPts;
+  renderBoard();
+}
+
+// ─────────────────────────────────────────
+//  STRIKES
+// ─────────────────────────────────────────
+function renderStrikes() {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('strike-' + i);
+    el.classList.toggle('active', i <= state.strikes);
+  }
+}
+
+function addStrike() {
+  if (state.strikes >= 3) return;
+  state.strikes++;
+  renderStrikes();
+  if (state.strikes >= 3) {
+    showToast('¡3 fallos! Turno perdido 💔');
+    setTimeout(() => switchTurn(), 800);
+  }
+}
+
+// ─────────────────────────────────────────
+//  TURN / SCORE
+// ─────────────────────────────────────────
+function switchTurn() {
+  state.activeTurn = state.activeTurn === 'A' ? 'B' : 'A';
+  state.strikes = 0;
+  renderStrikes();
+  updateTurnIndicator();
+  updateScoreboard();
+}
+
+function updateTurnIndicator() {
+  const name = state.activeTurn === 'A' ? state.teamA : state.teamB;
+  document.getElementById('turn-indicator').textContent = `Turno de: ${name}`;
+}
+
+function updateScoreboard() {
+  document.getElementById('score-a-name').textContent = state.teamA;
+  document.getElementById('score-b-name').textContent = state.teamB;
+  document.getElementById('score-a-pts').textContent = state.scoreA;
+  document.getElementById('score-b-pts').textContent = state.scoreB;
+  document.getElementById('score-a').classList.toggle('active', state.activeTurn === 'A');
+  document.getElementById('score-b').classList.toggle('active', state.activeTurn === 'B');
+}
+
+function awardPoints() {
+  if (state.roundPts === 0) { showToast('No hay puntos acumulados todavía'); return; }
+  if (state.activeTurn === 'A') {
+    state.scoreA += state.roundPts;
+    showToast(`${state.teamA} +${state.roundPts} pts ★`, 'gold');
+  } else {
+    state.scoreB += state.roundPts;
+    showToast(`${state.teamB} +${state.roundPts} pts ★`, 'gold');
+  }
+  state.roundPts = 0;
+  document.getElementById('round-pts').textContent = '0';
+  updateScoreboard();
+}
+
+function nextQuestion() {
+  state.currentQ++;
+  if (state.currentQ >= questions.length) {
+    endGame();
+  } else {
+    loadCurrentQuestion();
+  }
+}
+
+// ─────────────────────────────────────────
+//  END / WINNER
+// ─────────────────────────────────────────
+function endGame() {
+  goTo('screen-winner');
+  let winnerName, winnerScore;
+  if (state.scoreA > state.scoreB) {
+    winnerName = state.teamA; winnerScore = state.scoreA;
+  } else if (state.scoreB > state.scoreA) {
+    winnerName = state.teamB; winnerScore = state.scoreB;
+  } else {
+    winnerName = '¡Empate!'; winnerScore = state.scoreA;
+    document.querySelector('.winner-emoji').textContent = '🤝';
+    document.querySelector('.winner-label').textContent = 'Resultado';
+  }
+  document.getElementById('winner-name').textContent = winnerName;
+  document.getElementById('winner-score-text').textContent = `${winnerScore} puntos`;
+}
+
+function restartGame() {
+  goTo('screen-setup');
+}
+
+// Init
+renderAdmin();
+</script>
+</body>
+</html>
